@@ -6,7 +6,7 @@
 
 int main()
 {
-    sudoku::Sudoku sudoku;
+    board::Sudoku sudoku;
 
     // A valid Sudoku with a known solution
     const std::string validBoard =
@@ -51,12 +51,12 @@ int main()
     std::cout << "Result: " << sudoku.solve(unsolvableBoard) << "\n\n";
 
     std::cout << "[5] generateBoard() - EASY\n";
-    sudoku.generateBoard(sudoku::difficulty::EASY);
+    sudoku.generateBoard(board::difficulty::EASY);
     std::cout << "\n";
 
     std::cout << "[6] generateBoard() - HARD with custom seed\n";
     std::mt19937 gen(42);
-    sudoku.generateBoard(sudoku::difficulty::HARD, gen);
+    sudoku.generateBoard(board::difficulty::HARD, gen);
 
     std::cout << "\n===== TESTS FINISHED =====\n";
 

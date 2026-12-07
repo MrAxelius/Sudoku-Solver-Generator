@@ -3,7 +3,7 @@
 #include <random>
 #include <string>
 
-namespace sudoku
+namespace board
 {
     // As the boards are randomly generated, mid and hard may not happen on the firsr
     // try, take that into consideration before useing the boards

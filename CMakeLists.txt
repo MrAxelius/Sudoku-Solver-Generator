@@ -4,9 +4,6 @@ project(SudokuSolver
     DESCRIPTION "Sudoku solver and generator focused on performance"
     LANGUAGES CXX)
 
-# --------------------------------------------------------------------------
-# Opciones
-# --------------------------------------------------------------------------
 if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
     set(SUDOKU_IS_TOP_LEVEL ON)
 else()
@@ -22,9 +19,6 @@ if(SUDOKU_IS_TOP_LEVEL AND NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPE
     set(CMAKE_BUILD_TYPE Release CACHE STRING "Tipo de build" FORCE)
 endif()
 
-# --------------------------------------------------------------------------
-# Opciones comunes (interface target)
-# --------------------------------------------------------------------------
 add_library(sudoku_options INTERFACE)
 target_compile_features(sudoku_options INTERFACE cxx_std_20)
 
@@ -34,8 +28,6 @@ if(MSVC)
         target_compile_options(sudoku_options INTERFACE /WX)
     endif()
     if(SUDOKU_NATIVE_ARCH)
-        # Equivalente MSVC de -march=native para POPCNT/AVX2.
-        # Si necesitas AVX-512, cambia a /arch:AVX512 (VS 2022 17.x+).
         target_compile_options(sudoku_options INTERFACE /arch:AVX2)
     endif()
 else()
@@ -48,14 +40,9 @@ else()
     endif()
 endif()
 
-# Marca de "esto es Release" util para el aviso del benchmark en MSVC,
-# ya que __OPTIMIZE__ no existe alli.
 target_compile_definitions(sudoku_options INTERFACE
     $<$<AND:$<CONFIG:Release>,$<CXX_COMPILER_ID:MSVC>>:SUDOKU_OPTIMIZED>)
 
-# --------------------------------------------------------------------------
-# Libreria
-# --------------------------------------------------------------------------
 add_library(sudoku src/Sudoku.cpp)
 add_library(Sudoku::Sudoku ALIAS sudoku)
 
@@ -64,9 +51,6 @@ target_include_directories(sudoku
     PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(sudoku PRIVATE sudoku_options)
 
-# --------------------------------------------------------------------------
-# Test de API
-# --------------------------------------------------------------------------
 if(SUDOKU_BUILD_TESTS)
     enable_testing()
     add_executable(api_test tests/API-test.cpp)
@@ -74,9 +58,6 @@ if(SUDOKU_BUILD_TESTS)
     add_test(NAME api_test COMMAND api_test)
 endif()
 
-# --------------------------------------------------------------------------
-# Benchmarks
-# --------------------------------------------------------------------------
 if(SUDOKU_BUILD_BENCHMARKS)
     foreach(bench IN ITEMS solver-benchmark generator-benchmark)
         add_executable(${bench} tests/${bench}.cpp)

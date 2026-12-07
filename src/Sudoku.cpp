@@ -4,7 +4,7 @@
 #include "Solver.hpp"
 #include "Board.hpp"
 
-namespace sudoku
+namespace board
 {
     namespace
     {
@@ -30,8 +30,20 @@ namespace sudoku
     {
         if (board.size() != 81)
             return ERROR_CODE;
-
-        Board prepared(board);
+        std::string used = board;
+        for (int i = 0; i < 81; ++i)
+        {
+            used[i] = board[i];
+            if (board[i] == '.')
+            {
+                used[i] = '0';
+            }
+            if (board[i] > '9' || board[i] < '0')
+            {
+                return ERROR_CODE;
+            }
+        }
+        Board prepared(used);
 
         Solver solver;
 
@@ -65,8 +77,10 @@ namespace sudoku
 
         Board generated;
         Generator generator;
-        std::mt19937 seed;
-        generator.generate(generated, seed, targetNodes);
+        std::mt19937 gen;
+        std::random_device rd;
+        gen.seed(rd());
+        generator.generate(generated, gen, targetNodes);
         generated.print();
     }
     void Sudoku::generateBoard(difficulty difficulty, std::mt19937 &gen)
