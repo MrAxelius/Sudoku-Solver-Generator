@@ -12,8 +12,8 @@ constexpr mask empty = 0;
 
 struct emptyCounter
 {
-    std::uint32_t hi = 0; // 0 -- 63
-    std::uint64_t lo = 0; // 64 -- 80
+    std::uint32_t hi = 0; // 64 -- 80
+    std::uint64_t lo = 0; // 0 -- 63
 };
 
 struct Board
@@ -25,12 +25,14 @@ struct Board
     mask column_[9]{};
     mask row_[9]{};
     mask subSquare_[9]{};
-    Board(){
-        for(int i = 0; i < 81; ++i){
+    Board()
+    {
+        for (int i = 0; i < 81; ++i)
+        {
             this->cells[i] = 0;
         }
     }
-    Board(std::string sudoku)
+    Board(std::string &sudoku)
     {
         for (int i = 0; i < 81; ++i)
         {
